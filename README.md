@@ -43,6 +43,12 @@ Each component's own licence text is in its folder under `buildscripts/deps/`.
 
 ## Changes made for Plush
 
+- **mpv** (`plush/patches/mpv/0001-option-to-leave-out-dolby-vision-el.patch`): the option
+  `--demuxer-dolby-vision-el` (default yes); with "no" only the base layer of a Dolby Vision profile 7
+  file is decoded.
+- **mpv** (`plush/patches/mpv/0002-hdr-to-sdr-table.patch`): the option `--tone-mapping-table` (default
+  no); with "yes" `--vo=gpu-next` converts HDR to SDR once for a table of colours, made for the video's
+  own HDR metadata, and looks every pixel up in it.
 - **FFmpeg** (`plush/patches/ffmpeg/0001-mediacodec-pass-hdr-metadata.patch`): the MediaCodec decoder
   reads the Dolby Vision RPU, HDR10 mastering display and light level data, and HDR10+ metadata from
   HEVC packets and attaches them to the decoded hardware frames.
