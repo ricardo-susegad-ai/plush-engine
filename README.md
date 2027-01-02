@@ -49,6 +49,11 @@ Each component's own licence text is in its folder under `buildscripts/deps/`.
 - **mpv** (`plush/patches/mpv/0002-hdr-to-sdr-table.patch`): the option `--tone-mapping-table` (default
   no); with "yes" `--vo=gpu-next` converts HDR to SDR once for a table of colours, made for the video's
   own HDR metadata, and looks every pixel up in it.
+- **mpv** (`plush/patches/mpv/0003-dolby-vision-5-from-raw-mediacodec-frames.patch`): the option
+  `--mediacodec-dolby-vision-raw` (default no); with "yes" `--hwdec=mediacodec` reads the decoder's own
+  samples of a Dolby Vision profile 5 video, and `--vo=gpu-next` converts them with the video's metadata.
+- **libplacebo** (`plush/patches/libplacebo/0001-sample-external-textures-as-raw-yuv.patch`): external OpenGL
+  textures can be sampled as raw YCbCr (`GL_EXT_YUV_target`), which the mpv change above needs.
 - **FFmpeg** (`plush/patches/ffmpeg/0001-mediacodec-pass-hdr-metadata.patch`): the MediaCodec decoder
   reads the Dolby Vision RPU, HDR10 mastering display and light level data, and HDR10+ metadata from
   HEVC packets and attaches them to the decoded hardware frames.
